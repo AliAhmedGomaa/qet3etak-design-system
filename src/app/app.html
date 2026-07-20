@@ -1,0 +1,196 @@
+<div class="min-h-dvh bg-surface-muted">
+  <!-- Ambient backdrop -->
+  <div
+    class="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(16,184,128,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(15,23,42,0.06),_transparent_50%)]"
+    aria-hidden="true"
+  ></div>
+
+  <header class="admin-toolbar relative">
+    <div class="flex items-center gap-3">
+      <span
+        class="flex size-9 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white"
+        >Q</span
+      >
+      <div>
+        <p class="m-0 text-sm font-semibold text-ink">Qet3etak</p>
+        <p class="m-0 text-2xs text-ink-muted">Design System · v0.1</p>
+      </div>
+    </div>
+    <div class="search-field ml-auto max-w-md flex-1">
+      <span class="pointer-events-none absolute left-3 text-ink-faint" aria-hidden="true">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" />
+        </svg>
+      </span>
+      <input class="search-input" type="search" placeholder="Search parts, OEMs, SKUs…" />
+      <button type="button" class="search-clear" aria-label="Clear search">
+        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
+    <section class="animate-slide-up">
+      <h1 class="mb-2">Premium B2B UI Kit</h1>
+      <p class="max-w-2xl text-ink-muted">
+        Deep Slate Navy · Vibrant Emerald · mobile shop shells &amp; dense admin surfaces.
+        Use the utility classes below across Angular components.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" [class]="ui.btn.primary">Primary action</button>
+        <button type="button" [class]="ui.btn.secondary">Secondary</button>
+        <button type="button" [class]="ui.btn.outline">Outline</button>
+        <button type="button" [class]="ui.btn.ghost">Ghost</button>
+      </div>
+    </section>
+
+    <!-- Status badges -->
+    <section>
+      <h2 class="mb-4 text-lg">Status badges</h2>
+      <div class="flex flex-wrap gap-2">
+        @for (entry of statuses; track entry[0]) {
+          <span [class]="entry[1].class">
+            <span
+              class="size-1.5 rounded-full"
+              [style.background]="entry[1].color"
+            ></span>
+            {{ entry[1].label }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <!-- Metric cards (admin) -->
+    <section>
+      <h2 class="mb-4 text-lg">Admin metric cards</h2>
+      <div class="metric-grid">
+        <article class="metric-card">
+          <p class="m-0 text-2xs font-semibold uppercase tracking-wider text-ink-muted">Open orders</p>
+          <p class="metric mt-2 text-metric text-ink">1,248</p>
+          <p class="m-0 mt-1 text-xs text-accent-600">+12% vs last week</p>
+        </article>
+        <article class="metric-card">
+          <p class="m-0 text-2xs font-semibold uppercase tracking-wider text-ink-muted">In stock SKUs</p>
+          <p class="metric mt-2 text-metric text-ink">8,402</p>
+          <p class="m-0 mt-1 text-xs text-ink-muted">94% availability</p>
+        </article>
+        <article class="metric-card">
+          <p class="m-0 text-2xs font-semibold uppercase tracking-wider text-ink-muted">Out of stock</p>
+          <p class="metric mt-2 text-metric text-ink">312</p>
+          <p class="m-0 mt-1 text-xs text-status-danger">Needs reorder</p>
+        </article>
+        <article class="metric-card">
+          <p class="m-0 text-2xs font-semibold uppercase tracking-wider text-ink-muted">GMV (7d)</p>
+          <p class="metric mt-2 text-metric text-ink">$84.2k</p>
+          <p class="m-0 mt-1 text-xs text-accent-600">+4.1%</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skeleton loaders -->
+    <section>
+      <h2 class="mb-4 text-lg">Skeleton loaders</h2>
+      <div class="card grid gap-4 p-5 sm:grid-cols-[auto_1fr]">
+        <div class="skeleton-avatar size-14"></div>
+        <div class="space-y-3">
+          <div class="skeleton-text w-2/3"></div>
+          <div class="skeleton-text w-full"></div>
+          <div class="skeleton-text w-5/6"></div>
+          <div class="skeleton mt-2 h-24 w-full rounded-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop card + toast -->
+    <section class="grid gap-6 lg:grid-cols-2">
+      <div>
+        <h2 class="mb-4 text-lg">Shop product card</h2>
+        <article class="card-interactive p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="m-0 text-sm font-semibold text-ink">Brake Pad Set · Ceramic</p>
+              <p class="m-0 mt-0.5 font-mono text-2xs text-ink-faint">OEM · BP-4482-C</p>
+            </div>
+            <span class="badge badge-original">
+              <span class="status-dot-online"></span>
+              Original 100%
+            </span>
+          </div>
+          <div class="mt-4 flex items-end justify-between">
+            <p class="m-0 text-xl font-bold text-ink">$48.90</p>
+            <button type="button" class="btn btn-primary !min-h-12 px-4">Add to cart</button>
+          </div>
+        </article>
+      </div>
+      <div>
+        <h2 class="mb-4 text-lg">Toast alerts</h2>
+        <div class="space-y-3">
+          <div [class]="ui.feedback.toastSuccess">
+            <span class="mt-0.5 size-2 shrink-0 rounded-full bg-white/90"></span>
+            <div>
+              <p class="m-0 text-sm font-semibold">Order placed</p>
+              <p class="m-0 text-xs text-white/80">PO #48291 is confirmed for pickup.</p>
+            </div>
+          </div>
+          <div [class]="ui.feedback.toastInfo">
+            <span class="mt-0.5 size-2 shrink-0 rounded-full bg-accent"></span>
+            <div>
+              <p class="m-0 text-sm font-semibold">Stock updated</p>
+              <p class="m-0 text-xs text-white/80">SKU BP-4482-C is back in stock.</p>
+            </div>
+          </div>
+          <div [class]="ui.feedback.toastError">
+            <span class="mt-0.5 size-2 shrink-0 rounded-full bg-white/90"></span>
+            <div>
+              <p class="m-0 text-sm font-semibold">Out of stock</p>
+              <p class="m-0 text-xs text-white/80">Unable to reserve the requested qty.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dense table -->
+    <section>
+      <h2 class="mb-4 text-lg">Admin data table</h2>
+      <div class="card overflow-hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Part</th>
+              <th>Grade</th>
+              <th>Stock</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono text-2xs">BP-4482-C</td>
+              <td>Brake Pad Set</td>
+              <td><span class="badge badge-original">Original 100%</span></td>
+              <td>142</td>
+              <td>$48.90</td>
+            </tr>
+            <tr>
+              <td class="font-mono text-2xs">OF-2291</td>
+              <td>Oil Filter</td>
+              <td><span class="badge badge-copy">High Copy</span></td>
+              <td>86</td>
+              <td>$12.40</td>
+            </tr>
+            <tr>
+              <td class="font-mono text-2xs">SP-1104</td>
+              <td>Spark Plug Iridium</td>
+              <td><span class="badge badge-oos">Out of Stock</span></td>
+              <td>0</td>
+              <td>$9.75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

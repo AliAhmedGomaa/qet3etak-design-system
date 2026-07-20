@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  html {
+    @apply antialiased scroll-smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply m-0 min-h-dvh bg-surface-muted font-sans text-ink;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight text-ink text-balance;
+  }
+
+  h1 {
+    @apply text-display;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+
+  p {
+    @apply text-ink-soft leading-relaxed;
+  }
+
+  a {
+    @apply text-accent-600 underline-offset-2 hover:text-accent-700 hover:underline;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/40 ring-offset-2 ring-offset-surface;
+  }
+
+  .tabular,
+  .data-table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Shop screens: leave room for sticky bottom nav (64px + safe area) */
+  .has-bottom-nav {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .divider {
+    @apply h-px w-full bg-border;
+  }
+
+  .divider-strong {
+    @apply h-px w-full bg-border-strong;
+  }
+
+  .page-shop {
+    @apply mx-auto min-h-dvh max-w-lg bg-surface-muted px-4 pt-4 has-bottom-nav;
+  }
+
+  .page-admin {
+    @apply flex min-h-dvh bg-surface-muted;
+  }
+
+  .admin-main {
+    @apply flex min-h-dvh flex-1 flex-col overflow-hidden;
+  }
+
+  .admin-toolbar {
+    @apply glass sticky top-0 z-30 flex h-16 shrink-0 items-center gap-4 border-b border-border px-6 shadow-soft;
+  }
+
+  .admin-content {
+    @apply flex-1 overflow-auto p-6;
+  }
+
+  .metric-grid {
+    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .pressable {
+    @apply transition-transform duration-200 ease-smooth active:scale-[0.98];
+  }
+
+  .status-dot {
+    @apply inline-block size-1.5 shrink-0 rounded-full;
+  }
+
+  .status-dot-online {
+    @apply status-dot bg-accent;
+  }
+
+  .status-dot-offline {
+    @apply status-dot bg-status-danger;
+  }
+}
