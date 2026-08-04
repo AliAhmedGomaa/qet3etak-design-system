@@ -13,6 +13,8 @@
     @apply antialiased scroll-smooth;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
   }
 
   body {
